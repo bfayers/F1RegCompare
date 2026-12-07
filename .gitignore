@@ -1,0 +1,7 @@
+# Exclude source FIA PDFs from Git / accidental publishing
+*.pdf
+
+# OS / editor artifacts
+.DS_Store
+.wrangler/
+node_modules/

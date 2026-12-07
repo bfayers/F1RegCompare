@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIA F1 Regulations Diff: 2026 vs 2027 (Sections B, C &amp; F)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge-row">
+        <span class="badge badge-2026">2026: Sec B (Iss 09) · Sec C (Iss 21) · Sec F (Iss 11) · Sec D (Iss 08)</span>
+        <span class="badge-arrow">→</span>
+        <span class="badge badge-2027">2027: Sec B (Iss 01) · Sec C (Iss 04) · Sec F (Iss 01) · Sec D Pending</span>
+        <span class="badge badge-date">100% Offline · Local Assets</span>
+      </div>
+      <h1>Formula 1 Regulations<br><span class="accent">2026 → 2027 In-Depth Explainer</span></h1>
+      <p class="hero-sub">
+        Complete engineering, sporting, and operational comparison extracted directly from the FIA 2026 &amp; 2027 PDFs
+        (Sections B, C, F + 2026 Section D baseline). Explore <strong>what changed</strong>, <strong>how it changed</strong>,
+        interactive 3D CAD &amp; 2D charts, the 2028 roadmap (Appendix C7), and the resolved Cross-Section Audit.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">92</div>
+          <div class="kpi-label">Changed Sections (B, C &amp; F)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">+300 mm</div>
+          <div class="kpi-label">Floor Bib &amp; Plank Shift</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">400 → 300 ms</div>
+          <div class="kpi-label">Active Aero Transition</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">+150 MJ/h · +25 kW</div>
+          <div class="kpi-label">ICE Fuel &amp; ERS-K Power</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">9 → 4 Days</div>
+          <div class="kpi-label">Pre-Season Testing (B11.2)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">9 / 10 Audited</div>
+          <div class="kpi-label">Cross-Refs Resolved (Sec D Pending)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#executive-summary" class="nav-link">Key Themes</a>
+      <a href="#interactive-3d" class="nav-link">3D CAD Scenarios</a>
+      <a href="#explorer" class="nav-link">Article-by-Article Diff</a>
+      <a href="#roadmap-2028" class="nav-link">2028 Roadmap (App. C7)</a>
+      <a href="#sporting-checklist" class="nav-link nav-link-warn">Cross-Section Audit (B / F / D)</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- SECTION 1: EXECUTIVE SUMMARY -->
+    <section id="executive-summary" class="section">
+      <div class="section-header">
+        <h2>Headline Engineering Shifts (2026 → 2027)</h2>
+        <p>The seven major structural themes connecting the 2027 Technical Regulations overhaul.</p>
+      </div>
+      <div class="themes-grid" id="themes-grid"></div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE 3D CAD SCENARIOS -->
+    <section id="interactive-3d" class="section">
+      <div class="section-header">
+        <h2>Interactive 3D Technical Scenarios</h2>
+        <p>Pure offline 3D projection built from exact FIA regulation coordinates. Drag to orbit, scroll to zoom, and toggle 2026 vs 2027.</p>
+      </div>
+
+      <div class="cad-shell">
+        <div class="cad-tabs" id="cad-tabs" role="tablist">
+          <button class="cad-tab active" data-scene="floor" role="tab">1. Floor Bib &amp; Plank (+300mm)</button>
+          <button class="cad-tab" data-scene="wings" role="tab">2. Active Aero &amp; Wing Flex</button>
+          <button class="cad-tab" data-scene="exhaust" role="tab">3. Exhaust Exclusion Zone</button>
+          <button class="cad-tab" data-scene="pu" role="tab">4. PU &amp; ERS Progression</button>
+          <button class="cad-tab" data-scene="crash" role="tab">5. Crash &amp; Load Tests (C13)</button>
+        </div>
+
+        <div class="cad-workspace">
+          <div class="cad-viewport-wrap">
+            <canvas id="cad-canvas" width="840" height="500"></canvas>
+            <div class="cad-hud-top">
+              <div class="cad-mode-toggle" id="cad-year-toggle">
+                <button class="mode-btn" data-mode="2026">2026 Only</button>
+                <button class="mode-btn active" data-mode="compare">2026 vs 2027 Overlay</button>
+                <button class="mode-btn" data-mode="2027">2027 Only</button>
+              </div>
+              <div class="cad-actions">
+                <button class="icon-btn" id="cad-animate-btn" title="Play/Pause scenario animation">⏯ Animate</button>
+                <button class="icon-btn" id="cad-reset-btn" title="Reset camera view">↺ Reset View</button>
+              </div>
+            </div>
+            <div class="cad-hud-bottom">
+              <span class="legend-item"><i class="swatch swatch-2026"></i>2026 Spec</span>
+              <span class="legend-item"><i class="swatch swatch-2027"></i>2027 Spec</span>
+              <span class="legend-item"><i class="swatch swatch-2028"></i>2028 (App. C7)</span>
+              <span class="legend-item"><i class="swatch swatch-load"></i>Load / Vector / Limit</span>
+              <span class="cad-hint">Drag to orbit · Scroll to zoom</span>
+            </div>
+          </div>
+
+          <aside class="cad-inspector" id="cad-inspector">
+            <!-- Populated dynamically by diagrams3d.js -->
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FULL ARTICLE-BY-ARTICLE EXPLORER -->
+    <section id="explorer" class="section">
+      <div class="section-header">
+        <h2>Complete Article-by-Article Comparison</h2>
+        <p>Filter by domain, impact severity, or search any article number, coordinate, or technical term.</p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <input type="search" id="search-input" placeholder="Search articles, values, coordinates (e.g. C5.2, 300ms, XF=800, damper, gearbox)..." aria-label="Search changes">
+        </div>
+        <div class="filter-group" id="impact-filters">
+          <button class="pill active" data-impact="all">All Impacts</button>
+          <button class="pill pill-major" data-impact="major">Major</button>
+          <button class="pill pill-moderate" data-impact="moderate">Moderate</button>
+          <button class="pill pill-minor" data-impact="minor">Refinement</button>
+        </div>
+      </div>
+
+      <div class="category-tabs" id="category-tabs"></div>
+
+      <div class="results-meta">
+        <span id="results-count">Showing all changes</span>
+        <div class="expand-controls">
+          <button class="text-btn" id="expand-all-btn">Expand All</button>
+          <button class="text-btn" id="collapse-all-btn">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="changes-list" id="changes-list"></div>
+    </section>
+
+    <!-- SECTION 4: 2028 ROADMAP (APPENDIX C7) -->
+    <section id="roadmap-2028" class="section">
+      <div class="section-header">
+        <h2>New in 2027 PDF: Appendix C7 — Approved Changes for 2028</h2>
+        <p>The 2027 Issue 04 document introduces a brand-new Appendix C7 locking in the next step of Power Unit, Turbocharger, and Material evolution for 2028.</p>
+      </div>
+      <div class="roadmap-table-wrap">
+        <table class="spec-table" id="roadmap-table">
+          <thead>
+            <tr>
+              <th>Article</th>
+              <th>Parameter</th>
+              <th>2026 (Iss 21)</th>
+              <th>2027 (Iss 04)</th>
+              <th>2028 (App. C7)</th>
+              <th>Engineering Impact</th>
+            </tr>
+          </thead>
+          <tbody id="roadmap-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CROSS-SECTION AUDIT (B, F & D) -->
+    <section id="sporting-checklist" class="section">
+      <div class="section-header">
+        <h2>Cross-Section Audit: Section B (Sporting), Section F (Operational) &amp; Section D (Financial)</h2>
+        <p>All 10 cross-references flagged during our Technical Regulations analysis have now been audited against <strong>2027 Section B (Iss 01)</strong> and <strong>2027 Section F (Iss 01)</strong>. Only <strong>2027 Section D (Financial)</strong> remains pending publication.</p>
+      </div>
+      <div class="checklist-grid" id="checklist-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Sources:</strong>
+        <code>Sec B (2026 Iss 09 / 2027 Iss 01)</code> ·
+        <code>Sec C (2026 Iss 21 / 2027 Iss 04)</code> ·
+        <code>Sec F (2026 Iss 11 / 2027 Iss 01)</code> ·
+        <code>Sec D (2026 Iss 08 baseline; 2027 pending)</code>
+      </div>
+      <div>Regulation diffs sourced strictly from FIA PDFs · 2026 Trackside Context boxes sourced from 2026 F1 coverage &amp; Wikimedia Commons.</div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image">✕</button>
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="diagrams3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
