@@ -115,7 +115,7 @@
                 <ul>${ch.before.map(b => `<li>${b}</li>`).join("")}</ul>
               </div>
               <div class="diff-box diff-2027">
-                <h4>2027 Spec (Issue 04)</h4>
+                <h4>2027 Spec (10 Dec 2026 Issues)</h4>
                 <ul>${ch.after.map(a => `<li>${a}</li>`).join("")}</ul>
               </div>
             </div>
@@ -125,7 +125,7 @@
             </div>
             ${ch.crossRef ? `
               <div class="crossref-box crossref-${ch.crossRef.type}">
-                <strong>${ch.crossRef.type === "resolved" ? "Sporting &amp; Operational Context (Audited)" : ch.crossRef.type === "lag" ? "Cross-Section Sync Gap (Sec B Iss 01)" : "Pending 2027 Section D (Financial)"}:</strong>
+                <strong>${ch.crossRef.type === "resolved" ? "Cross-Section Context (Audited)" : ch.crossRef.type === "lag" ? "Cross-Section Sync Gap (Sec B Iss 02)" : "Pending"}:</strong>
                 ${ch.crossRef.text}
               </div>
             ` : ""}
@@ -225,7 +225,7 @@
   const checklistGrid = document.getElementById("checklist-grid");
   checklistGrid.innerHTML = data.sportingFollowUps.map((item, idx) => {
     const st = item.status || "pending";
-    const stText = st === "resolved" ? "✓ Audited · Resolved" : st === "lag" ? "⚠ Sec B Iss 01 Lag" : "Awaiting 2027 Sec D";
+    const stText = st === "resolved" ? "✓ Audited · Resolved" : st === "lag" ? "⚠ Sec B Iss 02 Lag" : "Pending";
     const stCls = st === "resolved" ? "is-resolved" : st === "lag" ? "is-lag" : "";
     return `
     <article class="check-card status-${st}">

@@ -1,7 +1,6 @@
-// Complete verified technical diff:
-// FIA 2026 F1 Regulations - Section C [Technical] - Iss 21 (2026-10-19)
-// vs
-// FIA 2027 F1 Regulations - Section C [Technical] - Iss 04 (2026-10-19)
+// Complete verified diff (Updated to 10 December 2026 WMSC Issues):
+// 2026: Sec B Iss 09 · Sec C Iss 21 · Sec D Iss 08 · Sec F Iss 11
+// 2027: Sec B Iss 02 · Sec C Iss 05 · Sec D Iss 01 · Sec F Iss 02 (10 Dec 2026)
 
 window.F1_REG_DATA = {
   themes: [
@@ -48,10 +47,10 @@ window.F1_REG_DATA = {
       delta: "Al-Li ≤ 2.15% · CC-HS ≥ 5250 MPa · 2028: 3400 MJ/h / 400 kW"
     },
     {
-      tag: "Sporting & Operational · Sec B & Sec F",
-      title: "Pre-Season Testing 9→4 Days, Rain Hazard Dropped, Single-Spec Rims & Multi-Period RWTT",
-      summary: "Section B cuts pre-season testing to 1 × 4-day public test, locks in single-spec Wheel Rim Assemblies in Parc Fermé (B8.3), removes Rain Hazard, raises trackside Operational Personnel to 60, and Section F activates multi-period single wind-tunnel runs (F4.2.2).",
-      delta: "Testing 9→4 days · Ops Staff 58→60 · F4.2.2 multi-period RWTT"
+      tag: "Sporting, Financial & Operational · Sec B, D & F",
+      title: "4-Day Pre-Season Testing, 3× Segregation Cost-Cap Penalty & 4h RWTT Run Cap",
+      summary: "Section B cuts pre-season testing to 1 × 4-day test, locks single-spec Wheel Rims in Parc Fermé (B8.3), and allows penalty-free PU-ANC transfers (B8.2.4). Section D adds a 3× Cost Cap penalty for F6 segregation breaches and doubles the new-entrant cap window to 2 years. Section F caps multi-period RWTT runs at 4 hours and unveils a 2028 AI/GPU ADR overhaul.",
+      delta: "Testing 9→4 days · D6.1(r) 3× Penalty · F4.2.2 4h RWTT Cap"
     }
   ],
 
@@ -65,6 +64,7 @@ window.F1_REG_DATA = {
     { id: "safety", label: "Crash & Safety (C12–C14)" },
     { id: "materials", label: "Materials, Fuel & IP (C15–C17 / App. C1)" },
     { id: "sporting", label: "Sporting Regs (Section B)" },
+    { id: "financial", label: "Financial Regs (Section D)" },
     { id: "operational", label: "Operational Regs (Section F)" }
   ],
 
@@ -211,19 +211,23 @@ window.F1_REG_DATA = {
       id: "c3-16-c3-19",
       article: "C3.16 & C3.19.1",
       category: "aero",
-      impact: "moderate",
-      pages: "2026 p.48,58 → 2027 p.51,63",
-      title: "Larger Brake Scoop Apertures & Targeted Anti-Splinter Front Wing Endplates",
-      summary: "Expands Front & Rear Wheel Scoop inlet/exit aperture areas from 15,000 to 18,000 mm² and narrows where PL-ANTISPLINTER laminate is required on the Front Wing Endplate.",
+      impact: "major",
+      pages: "2026 p.48,58 → 2027 Iss 05 p.52–54,64",
+      title: "Expanded Cooling Louvres (+33%), Brake Scoops (+20%), RSU Apertures & Targeted Anti-Splinter",
+      summary: "Significantly expands Engine Cover Louvre cooling (150k → 200k mm²), Front/Rear Brake Scoops (15k → 18k mm²), and Rear Suspension Inboard apertures (12k → 15k mm²), while narrowing Front Wing anti-splinter zones.",
       before: [
-        "C3.16.6 / C3.16.7 Wheel Scoop apertures: bounding box Y-width 125 mm, max area 15,000 mm².",
+        "C3.16.6 / C3.16.7 Wheel Scoop apertures: Y-width 125 mm, max area 15,000 mm².",
+        "C3.16.11 Engine Cover Louvre Cooling: max area 150,000 mm².",
+        "C3.16.15 Rear Suspension Inboard (RSU IB) Engine Cover apertures: max area 12,000 mm², max point-to-point span 200 mm.",
         "C3.19.1: Entire Front Wing Endplate bodywork had to be made from PL-ANTISPLINTER laminate."
       ],
       after: [
-        "C3.16.6 / C3.16.7: Bounding box expanded from 125 mm to 155 mm (+30 mm); max aperture area increased from 15,000 mm² to 18,000 mm² (+20%).",
-        "C3.19.1: Only the outer/leading 30 mm strips (upper & forward 30 mm of Endplate Body; outboard & forward 30 mm of Footplate and Diveplane) must use PL-ANTISPLINTER 'Type A' (300–650 gsm reinforcing over foam core)."
+        "C3.16.6 / C3.16.7: Y-width expanded to 155 mm (+30 mm); max area raised to 18,000 mm² (+20%).",
+        "C3.16.11 (Added in Iss 05): Engine Cover Louvre Cooling expanded +33% from 150,000 mm² to 200,000 mm².",
+        "C3.16.15 (Added in Iss 05): RSU IB Engine Cover apertures expanded +25% from 12,000 mm² to 15,000 mm², and max span raised from 200 mm to 225 mm.",
+        "C3.19.1: Only the outer/leading 30 mm strips (Endplate Body, Footplate, Diveplane) require PL-ANTI-SPLINTER 'Type A' (300–650 gsm over foam core). C3.19.4 bib compliance box explicitly bound to XF=725..1200, Y<300, Z<150."
       ],
-      how: "Larger brake scoop apertures give teams 20% more cooling margin for the 2026/27 braking/ERS regeneration duty cycle, while limiting anti-splinter laminate to the 30 mm impact perimeter saves mass on the front wing endplate without compromising tyre-puncture safety."
+      how: "The Dec 10 Iss 05 jump in Engine Cover Louvre cooling (+50,000 mm²) and RSU IB efflux apertures gives teams critical extra heat-rejection capacity for the hotter 2027 Power Unit (3,150 MJ/h fuel flow, 5.0 barA boost, 375 kW ERS-K), while larger brake scoops cover heavier regen/braking thermal loads."
     },
 
     // ==================== AERO FLEXIBILITY ====================
@@ -395,24 +399,28 @@ window.F1_REG_DATA = {
     },
     {
       id: "app-c4-c5",
-      article: "Appendix C4 & C5",
+      article: "Appendix C4, C5 & C7.5 / C9.12",
       category: "pu",
-      impact: "moderate",
-      pages: "2026 p.235,241 → 2027 p.255,261",
-      title: "PUSP Mileage Cap Revised to 6,500 km & Full-Car Dyno Added to Supply Perimeter",
-      summary: "Adjusts annual Power Unit Supply Perimeter testing mileage from 8,000 km to 6,500 km and brings Full Car Dynamometer testing inside the PUSP.",
+      impact: "major",
+      pages: "2026 p.235,241 → 2027 Iss 05 p.98,117,247–262",
+      title: "PU Ancillaries Unsealed (INC→EXC), 6,500 km PUSP Cap, 14-Day Homologation & Standard Sensors",
+      summary: "Iss 05 moves key PU ancillaries (HPFP, injectors, wastegate, pop-off, oil tank, actuators) out of the Sealed Perimeter, shifts PU homologation to 14 days pre-Round 1, adds Full-Car Dyno to the 6,500 km PUSP cap, and formalizes FIA standard sensor & Coolant Expansion Tank rules.",
       before: [
-        "Appendix C4 Table 2 (Item 85): Max 8,000 km/year included in PUSP for TCC (85.ii) and DE/PE with Current Car (85.iii). Full Car Dynamometer not listed.",
-        "Appendix C5 §4.2: Included a 2026-specific bracketed note defining ADUO periods (Rounds 1–5, 6–11, 12–18)."
+        "Appendix C4 Table 1: High Pressure Fuel Pump, Fuel Injectors, Wastegate, Pop-Off Valve, Main PU Oil Tank, and PU hydraulic actuators were 'INC' in the Sealed Perimeter.",
+        "Appendix C4 Table 2 (Item 85): Max 8,000 km/year included in PUSP for TCC (85.ii) and DE/PE (85.iii); Full Car Dynamometer not listed.",
+        "Appendix C5 §1.1: PU homologation dossier due 'before 1 March'.",
+        "C5.22.1: Header tank 3.75 barG PRV had no explicit minimum discharge exit area."
       ],
       after: [
-        "Appendix C4 Table 2 (Item 85): Adds 85.iv ('Testing on a Full Car Dynamometer of a complete Power Unit and car intended for current or future Championship') and sets the combined PUSP cap for 85.ii–iv at 6,500 km/year (revised up from 5,000 km in Iss 03, down from 8,000 km in 2026).",
-        "Appendix C5 §4.2: Removes the 2026-only ADUO period schedule note (deferred to updated FIA-F1-DOC-096)."
+        "Appendix C4 Table 1 (Iss 05): Moves Items 2, 5, 6, 7, 8 (HPFP), 10 (Injectors), 11, 18 (Wastegate), 19 (Pop-Off), 45 (Oil Tank), 58–59, and 64–65 (PU hydraulic hoses/actuators) from INC → EXC in the Sealed Perimeter—allowing service/replacement without breaking permanent PU seals.",
+        "Appendix C4 Table 2 (Item 85): Adds 85.iv (Full Car Dynamometer testing) and sets combined PUSP cap for 85.ii–iv at 6,500 km/year.",
+        "Appendix C5 §1.1 & §1.7 (Iss 05): Homologation dossier deadline changed to 'no later than 14 days before the first Competition of the relevant Championship year' (reference PU sealed before 1 April). Adds flywheel and inter-element hose routing to §3.5 installation freedoms.",
+        "New C7.5 (Coolant Expansion Tanks, moved from C5.22.1): 3.75 barG PRV must have an unobstructed atmospheric exit ≥ 12.5 mm² along its full length. New C9.12 & C5.2.14(h) formalize FIA-designated standard supplier specs for Clutch Shaft Torque, MGU-K Torque, DC, Boost, Fuel Flow, Oil Level, Lambda, and Knock sensors."
       ],
-      how: "Brings full-car dyno mileage under the same PU Supply Perimeter accounting as track testing, closing a cost/supply-perimeter loophole while reducing the total free PUSP test mileage from 8,000 to 6,500 km.",
+      how: "Unsealing high-wear PU ancillaries (injectors, HPFP, wastegates, pop-off valves, hydraulic actuators) drastically cuts avoidable grid penalties for peripheral reliability issues, while bringing full-car dyno mileage into the 6,500 km PUSP cap closes a testing loophole.",
       crossRef: {
         type: "resolved",
-        text: "Section B (B11.2.7) & Section F (F5.2.7): Pre-season TCC is cut to 4 days (aligning with the 8,000 → 6,500 km PUSP mileage drop). Section F F5.2.7 ADUO PUTB hour extensions are unchanged in 2027, and Appendix F1 adds formal PU/Powertrain/Single-Cylinder dyno definitions."
+        text: "Section B (B8.2.4 & B11.2.7) & Section F (F5.2.7): 2027 Sec B Iss 02 pairs with Appendix C4 by allowing penalty-free transfers of PU-ANC components between a driver's sealed PU elements (B8.2.4) and FIA SSPUC quota relief (B8.2.6). Pre-season TCC is cut to 4 days; F5.2.7 ADUO PUTB hours remain unchanged."
       }
     },
 
@@ -429,8 +437,8 @@ window.F1_REG_DATA = {
         "C9.4 was a single brief section: 4-year homologation, 1 allowed upgrade between seasons, reliability/cost-saving modifications permitted, customer teams could stay on old spec."
       ],
       after: [
-        "C9.4.1: Competitors must declare every Gearbox Specification (Appendix C6 refs 3G & 3K) with a unique ID, associated BoMs, and date/TTCS of first use, plus per-Competition declarations for every fitted/spare gearbox.",
-        "C9.4.2: Lists 11 explicit minor-hardware exemptions (a–k: fasteners ≤ 14 mm, shims, catalogue bearings, pins/circlips, seals ≤ 150 mm, springs ≤ 40 mm, non-load brackets, cable ties, fluids, non-performance material/heat-treat tweaks, refurbishment) that do NOT trigger a new Specification ID.",
+        "C9.4.1 (Updated Iss 05): Competitors must declare every Gearbox Specification (Appendix C6 refs 3G & 3K excluding C9.4.2 items) with a unique identifier including Gearbox Number, Gearbox Specification, AND Gearbox Variant, plus BoM, first-use TTCS, and a delta list of modified components relative to the prior declaration.",
+        "C9.4.2 (Updated Iss 05): Lists 11 minor-hardware items (a–k: fasteners ≤ 14 mm, shims, catalogue bearings, pins/circlips, seals ≤ 150 mm, springs ≤ 40 mm, non-load brackets, cable ties, fluids, non-performance heat-treat tweaks, refurbishment) that do NOT trigger a new Gearbox Specification, but DO now constitute a new 'Gearbox Variant' requiring a new Variant identifier.",
         "C9.4.3–C9.4.4: Supplying Team must notify Customer Teams before first TTCS use of any new spec; Customer Teams must start each season on the Supplying Team's spec unless they formally elect otherwise under C9.4.5.",
         "C9.4.5–C9.4.6: Customer Team may elect to retain/adopt an offered spec until the end of the following season. Any new spec used by the Supplying Team in a TTCS must be made available to Customer Teams within 6 Competitions (or before Round 1 of next season, whichever is first).",
         "C9.4.7: A newly declared Gearbox Specification must be fitted to at least one Supplying Team car on its first TTCS use (prevents using customer teams as guinea pigs)."
@@ -521,26 +529,25 @@ window.F1_REG_DATA = {
     // ==================== CRASH & STRUCTURAL SAFETY ====================
     {
       id: "c13-1-c13-4",
-      article: "C13.1 – C13.4 & C12.7",
+      article: "C13.1 – C13.4, C12.2.9 & C12.7",
       category: "safety",
       impact: "major",
-      pages: "2026 p.127–136 → 2027 p.140–153",
-      title: "C13 Standardized Test Tables, 5 s Static Hold Times & 12 kg Ballast in Frontal Impact",
-      summary: "Converts all C13 structural tests into standardized tables, cuts static hold times from 30 s to 5 s, adds 12 kg Driver Ballast to the Frontal Impact Test, and moves the Front Floor Structure outside the Survival Cell.",
+      pages: "2026 p.127–136 → 2027 Iss 05 p.132,141–153",
+      title: "C13 Test Tables, 5 s Hold Times, MGU-K/Fuel Fire Barrier & 1.25× Bib-Stay Cell Calc",
+      summary: "Converts all C13 structural tests into standardized tables, cuts static hold times from 30 s to 5 s, adds 12 kg Driver Ballast to Frontal Impact, mandates a sealed fire barrier between MGU-K and fuel bladder, and requires 1.25× load calculations for the external Front Floor Structure.",
       before: [
-        "C13.2–C13.10 written in long prose paragraphs.",
-        "C13.4.1 / C13.3.1 / C13.6.3 / C13.7.2: Static load hold times were 30 seconds (10 s for Principal Roll Structure).",
-        "C13.2 Survival Cell Frontal Impact Test: Fitted with water-filled fuel tank, ≥ 75 kg dummy, fire extinguishers (no driver ballast specified).",
-        "C12.7 Front Floor Structure: Did not explicitly require mounting outside the Survival Cell."
+        "C13.2–C13.10 written in long prose paragraphs; static hold times were 30 s (10 s for Principal Roll Structure).",
+        "C13.2 Survival Cell Frontal Impact Test: No driver ballast specified.",
+        "C12.2: No dedicated fire barrier clause between MGU-K and fuel bladder.",
+        "C12.7 Front Floor Structure: Did not require mounting outside the Survival Cell minimum volume or submitting 1.25× failure load calculations."
       ],
       after: [
-        "New C13.1.8 master conditions table + standardized test tables for every test in C13.2–C13.10 (renumbering C13.4.2–10 to C13.4.1–9).",
-        "Static load hold time reduced from 30 s (and 10 s on roll hoop) to 5 s across C13.3.1, C13.4.1–C13.4.9, C13.6.3, and C13.7.2 (peak load still applied in < 3 min).",
-        "C13.1.8 Acceptance Criteria clarified: Subsequent Survival Cell deflection ≤ greater of (120% of reference cell, 3.6 mm), capped at article limit.",
-        "C13.2 Frontal Impact Test: Adds '12 kg of Driver Ballast' to the mandatory test assembly (total trolley + cell mass remains 900–925 kg).",
-        "C12.7(d): Front Floor Structure (bib damper/spring system) must be mounted outside the Survival Cell."
+        "New C13.1.8 master table + standardized test tables for C13.2–C13.10; static load hold times reduced from 30 s (and 10 s on roll hoop) to 5 s across C13.3.1, C13.4.1–C13.4.9, C13.6.3, and C13.7.2.",
+        "C13.2 Frontal Impact Test: Adds '12 kg of Driver Ballast' to the mandatory 900–925 kg test assembly.",
+        "New C12.2.9 (Added in Iss 05): Mandatory sealed barrier separating the fuel bladder from the MGU-K so flames cannot penetrate joints and impinge upon the fuel bladder.",
+        "C12.7(d) (Updated in Iss 05): Front Floor Structure must be mounted outside the Survival Cell minimum volume (C12.2.2.c), and teams must submit calculations proving zero damage to the Survival Cell at 1.25× the compressive failure load of the stay along its axis."
       ],
-      how: "Reducing hold times from 30 s to 5 s streamlines homologation testing without reducing peak structural strength requirements. Requiring 12 kg of driver ballast in the 52 g frontal crash test validates ballast retention under extreme deceleration, and moving the C12.7 front-floor compliance device outside the monocoque preserves Survival Cell integrity."
+      how: "Reducing hold times from 30 s to 5 s streamlines homologation without lowering peak load requirements. Adding a sealed MGU-K/fuel-bladder fire barrier (C12.2.9) directly addresses high-voltage ERS fire safety, while the 1.25× bib-stay load calculation (C12.7d) ensures an external bib stay cannot punch into the monocoque in a heavy bottoming or kerbing impact."
     },
     {
       id: "c13-6-fis",
@@ -578,7 +585,7 @@ window.F1_REG_DATA = {
       after: [
         "C13.10(b): New fail criterion — presence of fractures directly below the area struck by the striker face plate that can be identified as through-thickness without removing the tyre.",
         "C13.7.2: Explicitly maps [+Z upward] load to the Bottom surface and [-Z downward] load to the Top surface at XDIF = 500, Y = 0 (5 s hold).",
-        "C8.16.8 Position 3 (FIA Monitoring Camera): Must be able to be mounted symmetrically about Y = 0 (forward-most point XC = 0..300, Z = 840..900, inner face Y = 120..170).",
+        "C8.16.8 Position 3 (FIA Monitoring Camera): Must be able to be mounted symmetrically about Y = 0 (XC = 0..300, Z = 840..900, inner face Y = 120..170). C8.16.3 (Iss 05) splits camera ballast from 0.35 kg combined into 0.25 kg (Helmet Camera PU) + 0.20 kg (Position 6 Camera PU).",
         "C10.5.5: Steering rack assembly removed from the C13.8 steering column impact test list (now 'steering wheel and steering column')."
       ],
       how: "Prevents damaged rims with structural cracks directly under the kerb-impact striker zone from passing homologation simply because the tyre still holds air for 60 seconds. Symmetric Position 3 camera mounting allows the FIA to monitor either side of the car (e.g., front wing flex) identically."
@@ -666,8 +673,8 @@ window.F1_REG_DATA = {
       ],
       how: "Directly prevents indirect IP leakage through shared composite engineering consultancies working on monocoques for multiple constructors, and tightens outsourcing loopholes by making Concept Design, Engineering, and Manufacturing strictly partitioned.",
       crossRef: {
-        type: "pending",
-        text: "Section D (Financial — 2027 Not Yet Published): 2026 Section D (Iss 08) confirms Transferable Component (TRC) inter-team transactions fall under dedicated Customer Team TRC rules. Re-check C17.4.8 financial disclosures once 2027 Section D is released."
+        type: "resolved",
+        text: "Section D (2027 Iss 01 — Audited): D5.1 now explicitly excludes Customer Teams Support Activities and Activities To Enable The Supply Of Power Units, while requiring full Article F6 physical & IT segregation for Non-F1 exclusions (backed by a 3× Cost Cap penalty in D6.1r)."
       }
     },
 
@@ -758,21 +765,80 @@ window.F1_REG_DATA = {
       how: "Gives teams 2 extra trackside operational staff compared to the 2026 baseline while tightening Parc Fermé, yellow-flag, and Sprint grid-penalty wording."
     },
     {
+      id: "b8-2-pu-anc",
+      article: "B8.2.4 & B8.2.6 (Section B)",
+      category: "sporting",
+      impact: "moderate",
+      pages: "2027 Iss 02 B65–67",
+      title: "Penalty-Free PU-ANC Transfers Between Sealed Elements & FIA SSPUC Quota Relief",
+      summary: "2027 Section B Iss 02 allows PU-ANC components inside sealed perimeters to be swapped between a driver's sealed PU elements without penalty, and formalizes FIA SSPUC reliability quota increases.",
+      before: [
+        "B8.2 did not include an explicit transfer allowance for PU-ANC components between sealed elements of the same driver."
+      ],
+      after: [
+        "New B8.2.4: PU-ANC components included in sealed perimeters may be transferred between sealed elements of each driver without incurring a grid penalty (sealing/ID methods approved in Appendix C5).",
+        "B8.2.4 & B8.2.6: Formalizes FIA authority to authorize/mandate SSPUC replacements or raise SSPUC season quotas across all PU Manufacturers in the event of a genuine supplier reliability issue.",
+        "B8.2.2–B8.2.3: Confirms 3 ICE (+1 in 2026–2028 = 4), 2 ES, etc., and renumbers sealing provisions to B8.2.7–B8.2.9."
+      ],
+      how: "Pairs directly with the Dec 10 Appendix C4 unsealing of PU ancillaries so teams aren't hit with 5- or 10-place grid drops when swapping peripheral ancillary hardware between already-allocated PU elements."
+    },
+    {
       id: "b7-sync-gap",
       article: "B7.1 & B7.2 vs C5.2.8 / C5.2.10",
       category: "sporting",
       impact: "moderate",
-      pages: "2027 B62–64 (Iss 01) vs C71–72 (Iss 04)",
-      title: "Cross-Section Sync Gap: Section B Iss 01 Not Yet Updated for Section C Iss 04 ERS Changes",
-      summary: "Auditing 2027 Section B (Iss 01) against 2027 Section C (Iss 04) reveals that B7.1 and B7.2 are still identical to 2026 and contain inverted sub-clause cross-references.",
+      pages: "2027 B62–64 (Iss 02) vs C71–72 (Iss 05)",
+      title: "Cross-Section Sync Gap Persists in Section B Iss 02 for Section C ERS Changes",
+      summary: "Even after the 10 December 2026 Section B Iss 02 release, B7.1 and B7.2 remain identical to 2026 and still carry inverted sub-clause cross-references to C5.2.8.",
       before: [
         "In 2026: C5.2.8(i) was non-Overtake power curve and C5.2.8(ii) was Overtake power curve; B7.2.1(b)(i) referenced C5.2.8(i) for non-Overtake and B7.2.1(b)(ii) referenced C5.2.8(ii) for Overtake."
       ],
       after: [
-        "In 2027 Section C (Iss 04): C5.2.8(i) is now 350 kW Overtake and C5.2.8(ii) is 300 kW Normal/Quali (order swapped), plus new C5.2.10(b) adds a 10 MJ cap on Recon/Formation/SC/Outlaps/Slow Laps.",
-        "In 2027 Section B (Iss 01): B7.1 and B7.2 have ZERO text changes from 2026—so B7.2.1(b)(i)–(ii) still point to the old swapped sub-clause order and do not yet define SECU 'Slow laps' for C5.2.10(b)."
+        "In 2027 Section C (Iss 05): C5.2.8(i) is 350 kW Overtake and C5.2.8(ii) is 300 kW Normal/Quali (order swapped), plus C5.2.10(b) adds a 10 MJ cap on Recon/Formation/SC/Outlaps/Slow Laps.",
+        "In 2027 Section B (Iss 02, 10 Dec 2026): B7.1 and B7.2 still have ZERO text changes from 2026—so B7.2.1(b)(i)–(ii) continue to point to the old swapped sub-clause order and do not yet define SECU 'Slow laps' for C5.2.10(b)."
       ],
-      how: "Because 2027 Section B is only at Issue 01 while Section C is already at Issue 04, expect a forthcoming 2027 Section B Issue 02 update to realign B7.2.1(b) sub-clause pointers and slow-lap/recharge terminology."
+      how: "Watch for a pre-season 2027 Section B Iss 03 housekeeping update to realign B7.2.1(b) sub-clause pointers and slow-lap recharge terminology with Section C Iss 05."
+    },
+
+    // ==================== FINANCIAL REGULATIONS (SECTION D) ====================
+    {
+      id: "d5-d6-segregation",
+      article: "D5.1 & D6.1(r)–(s) (Section D)",
+      category: "financial",
+      impact: "major",
+      pages: "2026 D10,14 → 2027 Iss 01 D10,15",
+      title: "Strict F6 Segregation for Non-F1 Exclusions, 3× Cost Cap Breach Penalty & Termination Index",
+      summary: "2027 Section D Iss 01 ties Non-F1 personnel exclusions to strict Article F6 physical/IT segregation, imposes a punitive 3× Cost Cap upward adjustment for F6 breaches, and adds an Employee Termination Benefits adjustment.",
+      before: [
+        "D5.1.1(a): Costs Directly Attributable to Non-F1 Activities were excluded without explicitly mandating Article F6 physical & IT segregation in the clause.",
+        "D5.1.1(c)–(j): Grouped Non-F1 Activities broadly without separate line items for PU Supply, Customer Team Support, FIA Projects, and SSC tenders.",
+        "D6.1: No 3× upward Cost Cap penalty for Article F6 segregation breaches and no Employee Termination Benefits Index adjustment."
+      ],
+      after: [
+        "D5.1.1(a): Non-F1 Activities personnel costs are ONLY excluded if the F1 Team proves they are carried out in a separate physical location AND on separate IT systems complying fully with Article F6 of the Operational Regulations (unless shared solely with Non-Restricted Workforce).",
+        "D5.1.1(d)–(g): Explicitly breaks out exclusions for Activities To Enable The Supply Of Power Units, Customer Teams Support Activities, FIA Projects, and SSC sole-supplier tender/supply activities.",
+        "New D6.1(r): If any workforce in an Entity Subject To Segregation Requirements breaches Operational Regulations Article F6, the team must apply an upward Cost Cap adjustment equal to THREE TIMES (3×) the total Consideration of those non-compliant staff.",
+        "New D6.1(s): Requires an adjustment including Employee Termination Benefits × Termination Benefits Index within Relevant Costs."
+      ],
+      how: "Puts real financial teeth behind Formula 1's anti-side-project firewall: teams running America's Cup, hypercar, or applied-technologies divisions can no longer claim Non-F1 Cost Cap exclusions unless physical and IT segregation is airtight—with a punishing 3× salary multiplier if audited non-compliant."
+    },
+    {
+      id: "d14-new-entrants",
+      article: "D14.1.1 & Appendix D1 (Section D)",
+      category: "financial",
+      impact: "moderate",
+      pages: "2026 D40,63 → 2027 Iss 01 D42,66",
+      title: "New Entrant Cost Cap Compliance Window Doubled (1 → 2 Years) & Future-Car Inventories",
+      summary: "Requires prospective new F1 Teams to comply with Financial Regulations for two full reporting years prior to debut, and expands 'Unused Inventories' to cover future-season cars.",
+      before: [
+        "D14.1.1: A new F1 Team had to comply with Financial Regulations for the ONE Full Year Reporting Period immediately prior to its first Championship season.",
+        "Appendix D1: 'Unused Inventories' covered inventories held for future use in respect of Current Cars only."
+      ],
+      after: [
+        "D14.1.1: A new F1 Team must now comply with Financial Regulations for the TWO Full Year Reporting Periods immediately prior to its debut Championship season (still exempt from D7.2.1 interim reporting in those years).",
+        "Appendix D1: 'Unused Inventories' expanded to cover inventories held for Current Cars OR 'any cars intended for future participation in the Championship'."
+      ],
+      how: "Prevents future expansion teams from front-loading unrestricted R&D spending two years ahead of entry (as was possible under the 1-year pre-entry window), while clarifying Cost Cap inventory accounting for next-year car parts."
     },
 
     // ==================== OPERATIONAL REGULATIONS (SECTION F) ====================
@@ -781,17 +847,18 @@ window.F1_REG_DATA = {
       article: "F4.2.2 (Section F)",
       category: "operational",
       impact: "major",
-      pages: "2026 F9,32 → 2027 F10",
-      title: "Multi-Period Single Wind Tunnel Run Rule Activated for RWTT",
-      summary: "Promotes the 2026 Appendix F2 preview into live 2027 law: a single RWTT 'run' may now span multiple >5 m/s wind-on periods without consuming extra run counts.",
+      pages: "2026 F9,32 → 2027 Iss 02 F10",
+      title: "Multi-Period Single Wind Tunnel Run Rule Activated — Capped at 4 Hours (Iss 02)",
+      summary: "Promotes the multi-period single RWTT run rule into 2027 law, and Iss 02 (10 Dec) replaces the 'midnight' cutoff with a strict 4-hour maximum run duration.",
       before: [
-        "F4.2.2(a)–(b): A single RWTT run started every time tunnel air speed rose above 5 m/s and ended the first time it fell below 5 m/s; RATG had to stay fixed until speed dropped below 1 m/s."
+        "2026 F4.2.2: A single RWTT run started every time tunnel air speed rose above 5 m/s and ended the first time it fell below 5 m/s.",
+        "2027 Iss 01 F4.2.2(c)(ii): Allowed a multi-period run to continue until midnight."
       ],
       after: [
-        "F4.2.2(a)(ii): A single RWTT run may now consist of multiple consecutive periods > 5 m/s, provided that while nominal air speed is < 2 m/s, ONLY permitted degrees of freedom of the model/RATG (Article F4.3.4 — e.g. ride height, yaw, steer, roll, active aero flap modes) are adjusted.",
-        "F4.2.2(c): The run ends when air speed drops below 5 m/s prior to an unpermitted geometry change or midnight."
+        "F4.2.2(a)(ii): A single RWTT run may span multiple consecutive >5 m/s periods, provided that while air speed is <2 m/s, ONLY permitted degrees of freedom (Article F4.3.4 — e.g. ride height, yaw, steer, roll, active aero flaps) are adjusted.",
+        "F4.2.2(c)(ii) (Updated Iss 02, 10 Dec): Replaces 'midnight' with '4 hours after commencing'. If tunnel air speed is >5 m/s when the 4-hour limit is reached, a new run immediately commences."
       ],
-      how: "Dramatically improves wind-tunnel efficiency for testing 2027's active aerodynamics (Straight Mode ↔ Corner Mode transitions) and ride-height maps—teams can pause the tunnel below 2 m/s to adjust permitted model degrees of freedom without burning a new RWTT run allocation."
+      how: "Streamlines wind-tunnel testing of 2027's active aero and ride-height maps without burning separate run tokens on every pause, while Iss 02's new 4-hour hard cap stops teams from stretching a single multi-period run across an entire 12-hour day."
     },
     {
       id: "f5-2-app-f1",
@@ -885,79 +952,95 @@ window.F1_REG_DATA = {
       y2027: "11-alloy list · Al < 1% Li",
       y2028: "Any Co/Fe/Ni (incl. MP35N) · Al ≤ 2.5% Li",
       impact: "Simplifies high-strength fastener selection and permits stiffer, lighter Al-Li compressor housings for 5.5 barA boost."
+    },
+    {
+      article: "C12.3.1 & App. C2 (Iss 05)",
+      param: "Survival Cell Intrusion Solid Inserts & Rear Drum",
+      y2026: "No >50 MPa insert threshold · RS-RWH-DRUM G/H",
+      y2027: "FIA-F1-DOC-117 guidance",
+      y2028: "Solid Inserts > 50 MPa shear · RS-RWH-DRUM Rev K",
+      impact: "Defines exact >50 MPa through-thickness shear threshold separating Solid Inserts from Core in homologated intrusion laminates."
+    },
+    {
+      article: "Sec F App. F2 (Iss 02)",
+      param: "Complete Article F4 Replacement: ADR (AI / GPU / 1500 Pa)",
+      y2026: "ATR (CPU-only CFD · 50 m/s Wind Tunnel)",
+      y2027: "ATR (+4h multi-period RWTT runs)",
+      y2028: "ADR: GPU/AI/ML RDAD (Cat 1 & 2) · 1500 Pa LWTT",
+      impact: "Landmark 2028 overhaul explicitly regulating AI, ML, surrogate models, GPU compute, and Geometrically Resolved Representations (GRRs) so aero development stays human-driven."
     }
   ],
 
   sportingFollowUps: [
     {
       status: "lag",
-      ref: "Section B · Art. B7.2 & B7.2.1",
+      ref: "Section B · Art. B7.2 & B7.2.1 (Iss 02)",
       techRef: "C5.2.8, C5.2.10, C5.12.6",
       title: "Overtake Mode, Power-Limited Periods & Sector 250 kW Caps",
-      detail: "AUDITED (Sync Gap Found): 2027 Section B (Iss 01) has ZERO changes in B7.2 from 2026. As a result, B7.2.1(b)(i)–(ii) still point to the old 2026 sub-clause order (non-Overtake = i, Overtake = ii), which swapped in 2027 Section C Iss 04 (Overtake = i, Normal/Quali = ii). Expect a Section B Iss 02 update to sync."
+      detail: "AUDITED (Sync Gap Persists in Iss 02): Even in the 10 Dec 2026 Section B Iss 02 release, B7.2 has ZERO text changes from 2026. B7.2.1(b)(i)–(ii) still point to the swapped 2026 sub-clause order (non-Overtake vs Overtake), likely awaiting a pre-season Sec B Iss 03 sync."
     },
     {
       status: "resolved",
       ref: "Section B · Art. B7.1.1 & B7.1.2",
       techRef: "C3.10.10(o,w), C3.11.6(d,j)",
       title: "Active Aero Activation Zones & 300 ms Transition",
-      detail: "RESOLVED: B7.1 is unchanged in 2027 Section B Iss 01. Activation Zones and Low Grip Activation Zones (partial activation = Front Wing Straight Mode + Rear Wing Corner Mode) continue to be published ≥ 4 weeks before each Competition; the 400→300 ms hardware speed-up in Section C works within the existing B7.1 framework."
+      detail: "RESOLVED: B7.1 is unchanged in 2027 Section B Iss 02. Activation Zones and Low Grip Activation Zones (partial activation = Front Wing Straight Mode + Rear Wing Corner Mode) continue to be published ≥ 4 weeks before each Competition."
     },
     {
       status: "lag",
-      ref: "Section B · Race / Quali Lap Definitions",
+      ref: "Section B · Race / Quali Lap Definitions (Iss 02)",
       techRef: "C5.2.10(b)–(c)",
       title: "10 MJ Recharge Cap on Recon, Formation, SC & Slow Laps",
-      detail: "AUDITED (Sync Gap Found): Low Grip Conditions remain defined in B1.5.11 (formerly B1.5.12), while Rain Hazard was deleted. However, 2027 Section B Iss 01 does not yet mention 'Slow laps' or update B7.2 for the new C5.2.10(b) 10 MJ cap—likely queued for a later Section B issue."
+      detail: "AUDITED (Sync Gap Persists in Iss 02): Low Grip Conditions remain in B1.5.11 (Rain Hazard deleted), but 2027 Section B Iss 02 still does not mention 'Slow laps' or update B7.2 for the new C5.2.10(b) 10 MJ cap."
     },
     {
       status: "resolved",
       ref: "Section B · TTCS & Competition Declarations",
       techRef: "C9.4.1–C9.4.8",
-      title: "Gearbox Specification First-Use (TTCS) & 6-Race Customer Rule",
-      detail: "RESOLVED: TTCS (Track Time in Competition Sessions — Sprint & Race) is unchanged in 2027 Section B, and no new gearbox pool penalty changes were added to B8. Thus the C9.4.1–C9.4.8 BoM, ID, and 6-Competition customer supply obligations operate purely as Technical Regulations compliance."
+      title: "Gearbox Specification/Variant First-Use (TTCS) & 6-Race Rule",
+      detail: "RESOLVED: TTCS and Article B8 gearbox sporting provisions are unchanged in 2027 Section B Iss 02, so all C9.4.1–C9.4.8 Specification/Variant ID, BoM, and 6-Competition customer supply obligations operate purely under Section C."
     },
     {
       status: "resolved",
       ref: "Section B · Art. B11.2.7 (TCC Pre-Season Testing)",
       techRef: "C5.13.12 & App. C4 Item 85",
       title: "Pre-Season TCC Days & 6,500 km PUSP Mileage Cap",
-      detail: "RESOLVED (Major Change): 2027 B11.2.7 deletes January Private Collective Testing and cuts Public Collective Testing from 2 × 3 days to ONE 4-day test from 1 February (9 → 4 total days). This directly aligns with the Appendix C4 Item 85 PUSP mileage drop (8,000 → 6,500 km) and C5.13.12 cylinder-pressure sensor extension."
+      detail: "RESOLVED (Confirmed in Iss 02): 2027 B11.2.7 deletes January Private Collective Testing and cuts Public Collective Testing to ONE 4-day test from 1 February (9 → 4 total days), aligning with the 6,500 km PUSP cap."
     },
     {
       status: "resolved",
       ref: "Section B · Appendix B2 §2.1 (Parc Fermé)",
       techRef: "C3.10.10(k)",
       title: "Manual Stationary Front Wing Adjustment",
-      detail: "RESOLVED: Appendix B2 §2.1 removes the 'not controlled by the FIA Standard ECU' qualifier, simplifying Parc Fermé permitted work to: 'In accordance with Article C3.10.10, adjustment of the position of the Front Wing Profiles. No parts may be added, removed or replaced.'"
+      detail: "RESOLVED: Appendix B2 §2.1 removes the 'not controlled by the FIA Standard ECU' qualifier, permitting Front Wing profile position adjustment in Parc Fermé per C3.10.10 without adding/removing/replacing parts."
     },
     {
       status: "resolved",
       ref: "Section B · Art. B3.2 & NEW Art. B8.3",
       techRef: "C4.4 & C10.7.2(j)",
       title: "Wheel Rim Single-Spec Parc Fermé Lock & Weighing",
-      detail: "RESOLVED (Major Addition): 2027 Section B introduces Article B8.3 locking each car to a single front and single rear Wheel Rim Assembly specification from Pre-Sprint/Pre-Race Parc Fermé through the TTCS—directly pairing with C10.7.2(j). B3.2 driver weighing text was also cleaned up (fixing a 2026 typo)."
+      detail: "RESOLVED: 2027 Section B Iss 02 confirms Article B8.3 locking each car to a single front and single rear Wheel Rim Assembly specification from Pre-Sprint/Pre-Race Parc Fermé through the TTCS, pairing directly with C10.7.2(j)."
     },
     {
       status: "resolved",
       ref: "Section B · Gear Ratio Nomination",
       techRef: "C9.6.2",
       title: "2027 One-Time Gear Ratio + Final Drive Change Window",
-      detail: "RESOLVED: Section B contains no separate gear-ratio nomination deadlines or sporting penalties; the 2027-only one-time in-season gear ratio + final drive change window is governed solely by Technical Article C9.6.2."
+      detail: "RESOLVED: Section B Iss 02 contains no separate gear-ratio nomination deadlines or sporting penalties; the 2027-only in-season gear ratio + final drive change window is governed solely by Technical Article C9.6.2."
     },
     {
       status: "resolved",
-      ref: "Section B · Art. B8.2.9 & Section F · Art. F5.2.7",
-      techRef: "Appendix C5 §4.3 & §5",
-      title: "PU Sealing, ADUO Upgrade Windows & Test Bench Hours",
-      detail: "RESOLVED: Both B8.2 (PU allocations & sealing) and F5.2.7 (ADUO PUTB hour extensions) are unchanged between 2026 and 2027. Section F also activates F4.2.2 multi-period single wind-tunnel runs (RWTT) and formalizes PU dyno definitions in Appendix F1."
+      ref: "Section B · Art. B8.2.4 & Section F · Art. F4.2.2 / F5.2.7",
+      techRef: "Appendix C4 & C5",
+      title: "PU-ANC Sealed Transfers, SSPUC Relief & 4h RWTT Cap",
+      detail: "RESOLVED (Updated 10 Dec): Sec B Iss 02 adds penalty-free PU-ANC transfers between sealed driver elements (B8.2.4) & SSPUC quota relief (B8.2.6), pairing with App. C4's unsealing of PU ancillaries. Sec F Iss 02 caps multi-period RWTT runs at 4 hours and adds the 2028 ADR (AI/GPU) overhaul in App. F2."
     },
     {
-      status: "pending",
-      ref: "Section D · Financial Regs (2027 Not Yet Published)",
-      techRef: "C17.1.9(f), C17.4.8, C13.6.2",
-      title: "Customer Supply Financials, TRC Valuations & Cost Cap Impact",
-      detail: "PENDING 2027 SECTION D: 2026 Section D (Iss 08) confirms Transferable Component (TRC) inter-team transactions are governed by dedicated Customer Team TRC rules (14 references). Once 2027 Section D is published, re-check how C9.4 gearbox specs, C17.4.8 mandatory financial disclosures, and C13.6.2 single-FIS homologation affect Cost Cap exclusions."
+      status: "resolved",
+      ref: "Section D · Financial Regs (2027 Iss 01 — 10 Dec 2026)",
+      techRef: "C17.1.9(f), C17.4.8, F6",
+      title: "Customer Supply Exclusions, 3× Segregation Penalty & 2-Year New Entrant Cap",
+      detail: "RESOLVED (Newly Published 10 Dec): 2027 Section D Iss 01 explicitly excludes Customer Teams Support & PU Supply activities (D5.1), requires strict Article F6 physical/IT segregation for Non-F1 exclusions backed by a punitive 3× Cost Cap penalty (D6.1r), adds an Employee Termination Benefits Index (D6.1s), and doubles new-entrant Cost Cap compliance to 2 years (D14.1.1)."
     }
   ]
 };
