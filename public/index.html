@@ -18,7 +18,7 @@
           2026 vs 2027
           <span class="rail-tag rail-tag-live">Active</span>
         </button>
-        <button class="rail-tab disabled" type="button" role="tab" aria-selected="false" aria-disabled="true" disabled title="Full 2028 FIA PDFs not yet published — preview approved PU changes in the 2028 Roadmap (Appendix C7) section below">
+        <button class="rail-tab disabled" type="button" role="tab" aria-selected="false" aria-disabled="true" disabled title="Full 2028 FIA PDFs not yet published — preview approved PU &amp; ADR changes in the 2028 Roadmap section below">
           2027 vs 2028
           <span class="rail-tag rail-tag-soon">Coming Soon</span>
         </button>
@@ -26,6 +26,19 @@
     </div>
   </div>
 
+  <div class="sub-rail" role="navigation" aria-label="2026 vs 2027 revision views">
+    <div class="sub-rail-inner" id="sub-rail-tabs" role="tablist">
+      <button class="sub-tab active" data-view="latest" type="button" role="tab" aria-selected="true">
+        2026 vs 2027 (Latest · 10 Dec 2026)
+      </button>
+      <button class="sub-tab" data-view="rev-dec10" type="button" role="tab" aria-selected="false">
+        2027 Revision Diff: 19 Oct → 10 Dec 2026
+        <span class="sub-badge">B01→02 · C04→05 · F01→02 · +D01</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="view-latest">
   <header class="hero">
     <div class="hero-inner">
       <div class="badge-row">
@@ -180,14 +193,16 @@
               <th>Article</th>
               <th>Parameter</th>
               <th>2026 (Iss 21)</th>
-              <th>2027 (Iss 04)</th>
-              <th>2028 (App. C7)</th>
+              <th>2027 (Iss 05)</th>
+              <th>2028 (App. C7 / F2)</th>
               <th>Engineering Impact</th>
             </tr>
           </thead>
           <tbody id="roadmap-tbody"></tbody>
         </table>
       </div>
+
+      <div class="adr-deepdive" id="adr-deepdive"></div>
     </section>
 
     <!-- SECTION 5: CROSS-SECTION AUDIT (B, F & D) -->
@@ -199,6 +214,25 @@
       <div class="checklist-grid" id="checklist-grid"></div>
     </section>
   </main>
+  </div>
+
+  <!-- REVISION DIFF VIEW (2027 Iss 01/04 -> Iss 02/05) -->
+  <div id="view-rev-dec10" class="rev-view" hidden>
+    <header class="hero hero-compact">
+      <div class="hero-inner">
+        <div class="badge-row">
+          <span class="badge badge-2026">19 Oct 2026: Sec B Iss 01 · Sec C Iss 04 · Sec F Iss 01</span>
+          <span class="badge-arrow">→</span>
+          <span class="badge badge-2027">10 Dec 2026: Sec B Iss 02 · Sec C Iss 05 · Sec F Iss 02 · +Sec D Iss 01</span>
+        </div>
+        <h1>2027 Issue-to-Issue Revision Diff<br><span class="accent">19 Oct → 10 Dec 2026 WMSC Drop</span></h1>
+        <p class="hero-sub">
+          Focused delta showing <strong>only</strong> what changed between the October 19, 2026 and December 10, 2026 publications of the 2027 FIA Regulations, plus the inaugural 2027 Section D (Financial) release.
+        </p>
+      </div>
+    </header>
+    <main class="container" id="rev-dec10-content"></main>
+  </div>
 
   <footer class="footer">
     <div class="footer-inner">

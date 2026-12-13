@@ -208,7 +208,7 @@
   renderCategoryTabs();
   renderChanges();
 
-  // 4. Render 2028 Roadmap Table
+  // 4. Render 2028 Roadmap Table & 2028 ADR / CFD Deep-Dive
   const roadmapBody = document.getElementById("roadmap-tbody");
   roadmapBody.innerHTML = data.roadmap2028.map(r => `
     <tr>
@@ -220,6 +220,73 @@
       <td>${r.impact}</td>
     </tr>
   `).join("");
+
+  const adrEl = document.getElementById("adr-deepdive");
+  if (adrEl && data.adr2028DeepDive) {
+    const adr = data.adr2028DeepDive;
+    adrEl.innerHTML = `
+      <div class="adr-header">
+        <h3>${adr.title}</h3>
+        <span class="adr-badge">${adr.badge}</span>
+      </div>
+      <p class="adr-intro">${adr.intro}</p>
+      <div class="adr-cols">
+        ${adr.columns.map(col => `
+          <div class="adr-col">
+            <h4>${col.heading}</h4>
+            <ul>${col.items.map(i => `<li>${i}</li>`).join("")}</ul>
+          </div>
+        `).join("")}
+      </div>
+      <div class="adr-formula">${adr.formula}</div>
+    `;
+  }
+
+  // 4b. Render 2027 Issue-to-Issue Revision Diff View (19 Oct -> 10 Dec 2026) & Sub-Tab Switcher
+  const revContainer = document.getElementById("rev-dec10-content");
+  if (revContainer && data.revisionDec10) {
+    revContainer.innerHTML = data.revisionDec10.map(group => `
+      <section class="rev-section-group">
+        <h2 class="rev-section-title">
+          ${group.section}
+          <span class="rev-pill">${group.badge}</span>
+        </h2>
+        <div class="rev-grid">
+          ${group.items.map(it => `
+            <article class="rev-card">
+              <div class="change-meta"><span class="art-chip">${it.art}</span></div>
+              <h3>${it.title}</h3>
+              <p>${it.desc}</p>
+              <div class="rev-delta">${it.delta}</div>
+            </article>
+          `).join("")}
+        </div>
+      </section>
+    `).join("");
+  }
+
+  const subRailTabs = document.getElementById("sub-rail-tabs");
+  const viewLatest = document.getElementById("view-latest");
+  const viewRevDec10 = document.getElementById("view-rev-dec10");
+  if (subRailTabs && viewLatest && viewRevDec10) {
+    subRailTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".sub-tab");
+      if (!btn) return;
+      subRailTabs.querySelectorAll(".sub-tab").forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      const target = btn.dataset.view;
+      viewLatest.hidden = target !== "latest";
+      viewRevDec10.hidden = target !== "rev-dec10";
+      if (target === "latest") {
+        window.dispatchEvent(new Event("resize"));
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 
   // 5. Render Cross-Section Audit Checklist (Section B, F & D)
   const checklistGrid = document.getElementById("checklist-grid");

@@ -1042,5 +1042,139 @@ window.F1_REG_DATA = {
       title: "Customer Supply Exclusions, 3× Segregation Penalty & 2-Year New Entrant Cap",
       detail: "RESOLVED (Newly Published 10 Dec): 2027 Section D Iss 01 explicitly excludes Customer Teams Support & PU Supply activities (D5.1), requires strict Article F6 physical/IT segregation for Non-F1 exclusions backed by a punitive 3× Cost Cap penalty (D6.1r), adds an Employee Termination Benefits Index (D6.1s), and doubles new-entrant Cost Cap compliance to 2 years (D14.1.1)."
     }
+  ],
+
+  adr2028DeepDive: {
+    title: "2028 ADR Overhaul (Section F, Appendix F2): How CFD & Digital Aero Compute Changes",
+    badge: "Replaces Article F4 Entirely · Effective 1 Jan 2028",
+    intro: "In the 10 December 2026 Section F (Iss 02) release, the FIA replaces the entire Aerodynamic Testing Restrictions (ATR) with Aerodynamic Development Restrictions (ADR). Most dramatically, the old CPU-only, per-run MAUh CFD compute-time meter is scrapped in favour of a hard hardware power cap (125 kW TTDP) that opens the door to GPUs and AI/ML.",
+    columns: [
+      {
+        heading: "2026–2027 (ATR / RCFD): Metered CPU Time",
+        items: [
+          "CPU-only: Solver operations cannot be offloaded from CPU cores (GPUs banned).",
+          "Compute metered per simulation run in Mega Allocation Unit hours: AUh = (NCU × NSS × CCF) / 3600.",
+          "Capped at 6 MAUh per 8-week ATP at C = 100% (scaled 70%–115% by Constructors' position).",
+          "Geometry cap: 2,000 new 3D RATGs per ATP (scaled 70%–115%)."
+        ]
+      },
+      {
+        heading: "2028 (ADR / RDAD): 125 kW Hardware Power Cap",
+        items: [
+          "6 MAUh compute-time meter is ABOLISHED — teams can run their declared cluster 24/7 with no per-run wall-clock/GHz meter.",
+          "GPUs & AI/ML accelerators permitted: all compute devices are unified as Digital Processing Units (DPUs) inside a declared Nominated Compute Resource (on-prem, hosted, or cloud).",
+          "Hardware capped by Total Thermal Design Power (TTDP) ≤ 125 kW (2028–2030) using FIA's official Thermal Design Power List (TDPL); DPU hardware nominations may only change once every 3 months.",
+          "Still retains the 2,000 new RADGs per ADP sliding-scale cap (70%–115%), covering both Cat. 1 (Physics-included CFD / physics-informed AI / hybrids) and Cat. 2 (Abstract statistical AI/ML)."
+        ]
+      },
+      {
+        heading: "AI Guardrails & 2028 Wind Tunnel (LWTT)",
+        items: [
+          "Explicit objective (F4.1.2): Ensure aerodynamic development remains a 'primarily human-driven process'; any AI/generative model acting on or generating a Geometrically Resolved Representation (GRR) counts against the 2,000 RADG cap.",
+          "Pre-trained base models (F4.8.1) only allowed if commercially available to all F1 Teams.",
+          "Wind Tunnel (LWTT): Occupancy cut from 400h → 360h (C=100%) via a new 'G = 100 Largest Inter-Run Gaps' formula; 50 m/s speed cap replaced by 1,500 Pa dynamic pressure (q = ½ρV²); colour tunnel photos required every 5 minutes, retained 2 years."
+        ]
+      }
+    ],
+    formula: "F4.10.8 Hardware Power Cap (2028–2030):  TTDP = Σ(TDP_CPU) + 1.0 × Σ(TDP_non-CPU) ≤ 125 kW  |  Sliding-Scale Geometry Cap: 2,000 RADGs × C (70%–115%)"
+  },
+
+  revisionDec10: [
+    {
+      section: "Section C [Technical]",
+      badge: "2027 Iss 04 → Iss 05 (10 Dec 2026)",
+      items: [
+        {
+          art: "C3.16.11 & C3.16.15",
+          title: "Engine Cover Louvre Cooling (+33%) & RSU IB Apertures (+25%)",
+          desc: "Engine Cover Louvre cooling area jumps from 150,000 → 200,000 mm²; Rear Suspension Inboard apertures expand from 12,000 → 15,000 mm² (max point-to-point span 200 → 225 mm) to reject heat from the hotter 2027 PU.",
+          delta: "Louvres 150k → 200k mm² · RSU IB 12k → 15k mm²"
+        },
+        {
+          art: "C12.2.9 & C12.7(d)",
+          title: "MGU-K / Fuel Bladder Fire Barrier & 1.25× Bib-Stay Cell Calc",
+          desc: "Adds mandatory sealed flame barrier separating the MGU-K from the fuel bladder (C12.2.9). C12.7(d) specifies mounting outside the Survival Cell minimum volume (C12.2.2c) and requires calculations proving zero cell damage at 1.25× compressive stay failure load.",
+          delta: "New C12.2.9 fire barrier · C12.7(d) 1.25× failure calc"
+        },
+        {
+          art: "Appendix C4 & C5",
+          title: "PU Ancillaries Unsealed (INC → EXC) & 14-Day Homologation Deadline",
+          desc: "Moves HPFP, fuel injectors, wastegate, pop-off valve, main oil tank, and PU hydraulic actuators from INC → EXC in the Sealed Perimeter. Shifts PU homologation deadline from 1 March to 14 days before Round 1.",
+          delta: "14 PU items INC → EXC · Homologation 14d pre-R1"
+        },
+        {
+          art: "C9.4.1–C9.4.2",
+          title: "New 'Gearbox Variant' Identifier Tier",
+          desc: "Exempted minor hardware changes (a–k) no longer just bypass a new Gearbox Specification—they now formally constitute a 'Gearbox Variant' requiring a unique Variant ID alongside Gearbox Number & Specification, plus a component delta list.",
+          delta: "Gearbox Number + Specification + Variant ID"
+        },
+        {
+          art: "C7.5, C8.16.3, C9.12 & C1.6",
+          title: "Coolant Tank Exit (≥12.5 mm²), Camera Ballast Split & Standard Sensors",
+          desc: "New C7.5 adds ≥12.5 mm² atmospheric exit for 3.75 barG PRV; C8.16.3 splits camera ballast into 0.25 kg (Helmet PU) + 0.20 kg (Pos 6 PU); C9.12 & C5.2.14(h) formalize FIA-designated sensor specs; C1.6 extracts Demonstration of Compliance.",
+          delta: "PRV exit ≥12.5 mm² · Ballast 0.25 + 0.20 kg"
+        },
+        {
+          art: "Appendix C7 (2028)",
+          title: "2028 Survival Cell Solid Inserts (>50 MPa) & Rear Drum Rev K",
+          desc: "Adds C12.3.1 intrusion laminate modification rules for 2028 defining Solid Inserts as >50 MPa through-thickness shear strength, and updates RS-RWH-DRUM to Rev K.",
+          delta: "Solid Inserts > 50 MPa · RS-RWH-DRUM Rev K"
+        }
+      ]
+    },
+    {
+      section: "Section B [Sporting]",
+      badge: "2027 Iss 01 → Iss 02 (10 Dec 2026)",
+      items: [
+        {
+          art: "B8.2.4 & B8.2.6",
+          title: "Penalty-Free PU-ANC Transfers & SSPUC Reliability Relief",
+          desc: "Allows PU-ANC components inside sealed perimeters to be transferred between a driver's sealed PU elements without a grid penalty, and formalizes FIA authority to increase SSPUC season quotas for genuine supplier reliability issues.",
+          delta: "PU-ANC transfers penalty-free · SSPUC quota relief"
+        },
+        {
+          art: "B5.14.2 & B7.2 Audit",
+          title: "Suspension Procedure Cleanup; B7.2 Sync Lag Still Open",
+          desc: "Cleans up B5.14.1–B5.14.4 red-flag suspension procedure wording. Note: B7.1 and B7.2 remain untouched in Iss 02, so the B7.2.1(b) vs C5.2.8 sub-clause order lag persists.",
+          delta: "B5.14 restructured · B7.2 unchanged in Iss 02"
+        }
+      ]
+    },
+    {
+      section: "Section F [Operational]",
+      badge: "2027 Iss 01 → Iss 02 (10 Dec 2026)",
+      items: [
+        {
+          art: "F4.2.2(c)(ii)",
+          title: "Multi-Period Single Wind Tunnel Run Capped at 4 Hours",
+          desc: "Replaces the 'midnight' cutoff from Iss 01 with a hard 4-hour maximum duration for a multi-period single RWTT run (if airspeed is >5 m/s at 4 hours, a new run immediately starts).",
+          delta: "Max single RWTT run: midnight → 4 hours"
+        },
+        {
+          art: "Appendix F2 (2028 ADR)",
+          title: "2028 Complete Article F4 Replacement: 125 kW TTDP, GPUs & AI",
+          desc: "Adds 24 pages replacing ATR with ADR in 2028: abolishes the 6 MAUh CPU-time meter, permits GPUs and AI/ML under a hard 125 kW TTDP hardware power cap (on FIA's TDPL), keeps the 2,000 RADG cap across Cat 1 & Cat 2 executions, cuts LWTT occupancy to 360h, and switches wind tunnel limits to 1,500 Pa dynamic pressure.",
+          delta: "6 MAUh CPU → 125 kW TTDP (CPU+GPU+AI) · 360h LWTT"
+        }
+      ]
+    },
+    {
+      section: "Section D [Financial — F1 Teams]",
+      badge: "2026 Iss 08 → 2027 Iss 01 (First 2027 Release · 10 Dec 2026)",
+      items: [
+        {
+          art: "D5.1 & D6.1(r)",
+          title: "F6 Physical/IT Segregation Required for Non-F1 Exclusions + 3× Penalty",
+          desc: "Non-F1 personnel exclusions now require proven separate physical location & separate IT systems per Article F6, backed by a punitive 3× Consideration upward Cost Cap adjustment if breached. Explicitly breaks out PU Supply, Customer Team Support, FIA Project, and SSC tender exclusions.",
+          delta: "Mandatory F6 firewall · 3× Cost Cap breach penalty"
+        },
+        {
+          art: "D6.1(s), D14.1.1 & App. D1",
+          title: "2-Year New Entrant Cap Window, Termination Index & Future Inventories",
+          desc: "Doubles new-entrant Financial Regulations compliance from 1 → 2 full years before debut (D14.1.1), adds Employee Termination Benefits × Termination Benefits Index (D6.1s), and expands Unused Inventories to cover future-season cars.",
+          delta: "New entrants: 1 → 2 yrs · Termination Benefits Index"
+        }
+      ]
+    }
   ]
 };
